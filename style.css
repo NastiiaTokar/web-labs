@@ -1,457 +1,334 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Healthcare</title>
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Mulish", sans-serif;
-    }
-    body {
-      overflow-x: hidden;
-      background: #fff;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Mulish", sans-serif;
+}
 
-    /* ========== HEADER ========== */
-    .header-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 56px 189px 0 194px;
-    }
+body {
+  background: #fff;
+  overflow-x: hidden;
+}
 
-    .logo-name img {
-      width: 150px;
-    }
+/* ===== HEADER ===== */
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 10%;
+  position: relative;
+}
 
-    .logo-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-    }
+.logo-name img {
+  width: 150px;
+}
 
-    .home {
-      background-color: white;
-      color: #000000;
-      border: none;
-      font-weight: 700;
-      font-size: 18px;
-      line-height: 100%;
-      cursor: pointer;
-    }
+.logo-buttons {
+  display: flex;
+  gap: 40px;
+}
 
-    .others-button {
-      background-color: white;
-      color: #7D7987;
-      border: none;
-      font-weight: 700;
-      font-size: 18px;
-      line-height: 100%;
-      cursor: pointer;
-    }
+button {
+  cursor: pointer;
+}
 
-    /* Бургер */
-    .burger {
-      display: none;
-      width: 30px;
-      height: 22px;
-      cursor: pointer;
-      position: relative;
-    }
-    .burger span {
-      position: absolute;
-      height: 3px;
-      width: 100%;
-      background: #000;
-      left: 0;
-      transition: 0.3s;
-    }
-    .burger span:nth-child(1) { top: 0; }
-    .burger span:nth-child(2) { top: 9px; }
-    .burger span:nth-child(3) { top: 18px; }
+/* ===== АНІМАЦІЯ 1: плавне збільшення кнопки ===== */
+button {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
 
-    .burger.active span:nth-child(1) {
-      transform: rotate(45deg);
-      top: 9px;
-    }
-    .burger.active span:nth-child(2) {
-      opacity: 0;
-    }
-    .burger.active span:nth-child(3) {
-      transform: rotate(-45deg);
-      top: 9px;
-    }
+button:hover {
+  transform: scale(1.05);
+}
 
-    .menu {
-      display: none;
-      flex-direction: column;
-      background: white;
-      position: absolute;
-      top: 100px;
-      right: 0;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-      z-index: 20;
-    }
-    .menu.active {
-      display: flex;
-    }
-    .menu button {
-      padding: 15px 0;
-      border: none;
-      background: none;
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+.home {
+  background: none;
+  border: none;
+  font-weight: 700;
+  font-size: 18px;
+  color: #000;
+}
 
-    /* ========== SECTION 1 (Healthcare) ========== */
-    .healthcare {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 100px 189px;
-    }
-    .healtcare-text {
-      width: 445px;
-    }
-    h1 {
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 56px;
-      color: #000;
-    }
-    .text-p {
-      color: #7D7987;
-      font-size: 21px;
-      font-weight: 300;
-      line-height: 32px;
-      padding: 25px 0 45px;
-    }
-    .consult {
-      border-radius: 55px;
-      background: #458FF6;
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      font-size: 18px;
-      width: 200px;
-      height: 60px;
-      cursor: pointer;
-    }
-    .image-healthcare img {
-      max-width: 100%;
-      height: auto;
-    }
+.others-button {
+  background: none;
+  border: none;
+  font-weight: 700;
+  font-size: 18px;
+  color: #7D7987;
+}
 
-    /* ========== SECTION 2 (Providers) ========== */
-    .providers {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 150px 189px;
-    }
-    .providers-text {
-      display: flex;
-      flex-direction: column;
-      width: 481px;
-    }
-    h2 {
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 56px;
-      color: #000;
-      padding-bottom: 25px;
-    }
-    .rectangle {
-      width: 56px;
-      height: 2px;
-      border-radius: 10px;
-      background: #000;
-    }
-    .providers-text p {
-      color: #7D7987;
-      font-size: 18px;
-      font-weight: 300;
-      line-height: 30px;
-      padding: 30px 0 45px;
-    }
-    .learn-more {
-      border-radius: 55px;
-      background: #fff;
-      color: #458FF6;
-      border: 1.4px solid #458FF6;
-      font-weight: 700;
-      font-size: 18px;
-      width: 200px;
-      height: 59px;
-      cursor: pointer;
-    }
+/* ===== BURGER MENU ===== */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
 
-    /* ========== SECTION 3 (Services) ========== */
-    .services-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 168px;
-      position: relative;
-      z-index: 5;
-    }
-    .services-title {
-      font-size: 36px;
-      font-weight: 700;
-      color: #000;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .service-text {
-      color: #7D7987;
-      font-size: 18px;
-      font-weight: 300;
-      line-height: 30px;
-      text-align: center;
-      width: 952px;
-      margin-bottom: 80px;
-    }
-    .services {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 34px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 50px 20px;
-      z-index: 1;
-    }
-    .service-card {
-      width: 350px;
-      height: 354px;
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 40px 35px;
-    }
-    .service-card img {
-      width: 92px;
-      height: 90px;
-      margin-bottom: 22px;
-    }
-    .service-card h3 {
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 56px;
-      color: #000;
-      margin-bottom: 15px;
-    }
-    .service-card p {
-      font-size: 16px;
-      font-weight: 300;
-      line-height: 28px;
-      color: #7D7987;
-    }
+.burger span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
 
-    /* ========== FOOTER ========== */
-    .footer {
-      height: auto;
-      background: linear-gradient(211.68deg, #67C3F3, #5A98F2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: white;
-      padding: 60px 20px;
-      margin-top: 100px;
-    }
-    .footer-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 40px;
-      margin-top: 30px;
-    }
-    .footer-buttons button {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-weight: 700;
-      font-size: 20px;
-      cursor: pointer;
-    }
+/* ===== АНІМАЦІЯ 4: перетворення бургер-меню у хрестик ===== */
+.burger.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
 
-    /* ========== ADAPTIVE ========== */
-    @media (max-width: 1024px) {
-      .header-main {
-        padding: 20px 40px;
-      }
-      .healthcare {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 80px 20px;
-      }
-      .providers {
-        flex-direction: column-reverse;
-        align-items: center;
-        padding: 80px 20px;
-      }
-      .providers-text {
-        text-align: center;
-        width: 90%;
-      }
-      .services {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .service-text {
-        width: 90%;
-      }
-    }
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
 
-    @media (max-width: 600px) {
-      .logo-buttons {
-        display: none;
-      }
-      .burger {
-        display: block;
-      }
-      h1 {
-        font-size: 32px;
-        text-align: center;
-      }
-      .text-p {
-        font-size: 16px;
-        text-align: center;
-      }
-      .healthcare {
-        padding: 50px 20px;
-      }
-      .providers {
-        padding: 50px 20px;
-      }
-      .providers-text p {
-        width: 100%;
-      }
-      .services {
-        grid-template-columns: 1fr;
-      }
-      .service-card {
-        width: 100%;
-        max-width: 320px;
-        margin: 0 auto;
-      }
-      .footer-buttons {
-        flex-direction: column;
-        gap: 15px;
-      }
-    }
-  </style>
-</head>
-<body>
+.burger.active span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
 
-  <!-- HEADER -->
-  <header class="header-main">
-    <div class="logo-name">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png" alt="Logo">
-    </div>
+.menu {
+  display: none;
+  position: absolute;
+  top: 90px;
+  right: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+}
 
-    <div class="logo-buttons">
-      <button class="home">Home</button>
-      <button class="others-button">Find a doctor</button>
-      <button class="others-button">Apps</button>
-      <button class="others-button">Testimonials</button>
-      <button class="others-button">About us</button>
-    </div>
+.menu.active {
+  display: flex;
+}
 
-    <div class="burger" id="burger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+.menu button {
+  padding: 15px 0;
+  width: 100%;
+  text-align: center;
+  border: none;
+  background: none;
+}
 
-    <div class="menu" id="menu">
-      <button class="home">Home</button>
-      <button class="others-button">Find a doctor</button>
-      <button class="others-button">Apps</button>
-      <button class="others-button">Testimonials</button>
-      <button class="others-button">About us</button>
-    </div>
-  </header>
+/* ===== HEALTHCARE SECTION ===== */
+/* ===== АНІМАЦІЯ 2: поява при завантаженні ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  <!-- SECTION 1 -->
-  <section class="healthcare">
-    <div class="healtcare-text">
-      <h1>Virtual healthcare for you</h1>
-      <p class="text-p">Our platform provides progressive, affordable healthcare, accessible on mobile and online for everyone.</p>
-      <button class="consult">Consult today</button>
-    </div>
-    <div class="image-healthcare">
-      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" alt="Healthcare">
-    </div>
-  </section>
+.healthcare {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 10%;
+  gap: 50px;
+  animation: fadeIn 1.2s ease-out;
+}
 
-  <!-- SECTION 2 -->
-  <section class="providers">
-    <div class="providers-img">
-      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966502.png" alt="Providers" width="400">
-    </div>
-    <div class="providers-text">
-      <h2>Leading healthcare providers</h2>
-      <div class="rectangle"></div>
-      <p>Trafalgar provides progressive, and affordable healthcare, accessible on mobile and online for everyone.</p>
-      <button class="learn-more">Learn more</button>
-    </div>
-  </section>
+.healtcare-text {
+  max-width: 450px;
+}
 
-  <!-- SECTION 3 -->
-  <section class="services-section">
-    <h2 class="services-title">Our services</h2>
-    <div class="rectangle"></div>
-    <p class="service-text">We provide to you the best choices for your health needs. Adjust it to your health condition and consult with our highly qualified doctors.</p>
+.healtcare-text h1 {
+  font-size: 48px;
+  color: #000;
+}
 
-    <div class="services">
-      <div class="service-card">
-        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966478.png" alt="">
-        <h3>Search doctor</h3>
-        <p>Choose your doctor from thousands of specialists, general practitioners, and trusted hospitals.</p>
-      </div>
-      <div class="service-card">
-        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966506.png" alt="">
-        <h3>Online pharmacy</h3>
-        <p>Buy your medicines with our mobile application with a simple delivery system.</p>
-      </div>
-      <div class="service-card">
-        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966513.png" alt="">
-        <h3>Consultation</h3>
-        <p>Free consultation with our trusted doctors and get the best recommendations.</p>
-      </div>
-    </div>
-  </section>
+.text-p {
+  color: #7D7987;
+  font-size: 20px;
+  line-height: 32px;
+  margin: 20px 0 40px;
+}
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-logo">
-      <h2>Healthcare</h2>
-    </div>
-    <div class="footer-buttons">
-      <button class="company">Company</button>
-      <button class="region">Region</button>
-      <button class="help">Help</button>
-    </div>
-  </footer>
+.consult {
+  border-radius: 55px;
+  background: #458FF6;
+  color: #fff;
+  border: none;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: 700;
+}
 
-  <script>
-    const burger = document.getElementById('burger');
-    const menu = document.getElementById('menu');
-    burger.addEventListener('click', () => {
-      burger.classList.toggle('active');
-      menu.classList.toggle('active');
-    });
-  </script>
-</body>
-</html>
+.image-healthcare img {
+  width: 100%;
+  max-width: 550px;
+}
+
+/* ===== PROVIDERS SECTION ===== */
+.providers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 120px 10%;
+  gap: 60px;
+}
+
+.providers-text {
+  max-width: 480px;
+}
+
+.providers-text h2 {
+  font-size: 36px;
+}
+
+.rectangle {
+  width: 56px;
+  height: 2px;
+  background: #000;
+  margin: 20px 0;
+}
+
+.providers-text p {
+  color: #7D7987;
+  font-size: 18px;
+  line-height: 30px;
+  margin-bottom: 40px;
+}
+
+.learn-more {
+  border-radius: 55px;
+  background: #fff;
+  color: #458FF6;
+  border: 1.4px solid #458FF6;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ===== SERVICES ===== */
+.services-section {
+  text-align: center;
+  padding: 100px 10%;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  margin: 60px auto;
+  justify-content: center;
+}
+
+/* ===== АНІМАЦІЯ 3: підйом картки при наведенні ===== */
+.service-card {
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: left;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+.service-card img {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 16px;
+  color: #7D7987;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: linear-gradient(211.68deg, #67C3F3, #5A98F2);
+  color: #fff;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.footer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.footer-buttons button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* ===== ADAPTIVE ===== */
+@media (max-width: 1024px) {
+  .healthcare, .providers {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .image-healthcare img,
+  .providers-img img {
+    max-width: 80%;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-buttons {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+
+  .healthcare h1 {
+    font-size: 36px;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .providers-text, .healtcare-text {
+    text-align: center;
+  }
+
+  .footer-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .wave {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .healtcare-text h1 {
+    font-size: 30px;
+  }
+  .text-p {
+    font-size: 16px;
+  }
+  .consult, .learn-more {
+    font-size: 16px;
+    padding: 12px 25px;
+  }
+}
+
